@@ -6,6 +6,8 @@
 //
 
 import UIKit
+import SwiftUI
+import OnboardingModule
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -15,8 +17,44 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     guard let windowScene = (scene as? UIWindowScene) else { return }
 
     window = UIWindow(windowScene: windowScene)
-    window?.rootViewController = MainTabBarController()
+
+    if OnboardingViewModel.hasCompletedOnboarding() {
+      showMainApp()
+    } else {
+      showOnboarding()
+    }
+
     window?.makeKeyAndVisible()
+  }
+
+  // MARK: - Navigation
+
+  private func showOnboarding() {
+    let onboardingView = OnboardingView { [weak self] in
+      self?.transitionToMainApp()
+    }
+    let hostingController = UIHostingController(rootView: onboardingView)
+    hostingController.modalPresentationStyle = .fullScreen
+    window?.rootViewController = hostingController
+  }
+
+  private func showMainApp() {
+    window?.rootViewController = MainTabBarController()
+  }
+
+  private func transitionToMainApp() {
+    guard let window = window else { return }
+
+    let mainTabBar = MainTabBarController()
+
+    UIView.transition(
+      with: window,
+      duration: 0.4,
+      options: .transitionCrossDissolve,
+      animations: {
+        window.rootViewController = mainTabBar
+      }
+    )
   }
 
   func sceneDidDisconnect(_ scene: UIScene) {

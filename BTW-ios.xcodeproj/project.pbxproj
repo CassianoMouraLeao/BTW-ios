@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		AA000001CART000000000001 /* CartModule in Frameworks */ = {isa = PBXBuildFile; productRef = AA000002CART000000000002 /* CartModule */; };
+		BB000001ONBR000000000001 /* OnboardingModule in Frameworks */ = {isa = PBXBuildFile; productRef = BB000002ONBR000000000002 /* OnboardingModule */; };
 		CB296F0C39A0DBEEDCB3292E /* Pods_BTW_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A8A4064647F510B9C577A67B /* Pods_BTW_ios.framework */; };
 /* End PBXBuildFile section */
 
@@ -45,6 +46,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA000001CART000000000001 /* CartModule in Frameworks */,
+				BB000001ONBR000000000001 /* OnboardingModule in Frameworks */,
 				CB296F0C39A0DBEEDCB3292E /* Pods_BTW_ios.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -110,6 +112,7 @@
 			name = "BTW-ios";
 			packageProductDependencies = (
 				AA000002CART000000000002 /* CartModule */,
+				BB000002ONBR000000000002 /* OnboardingModule */,
 			);
 			productName = "BTW-ios";
 			productReference = 7C513A312F62EEC40027C0F7 /* BTW-ios.app */;
@@ -140,7 +143,8 @@
 			mainGroup = 7C513A282F62EEC40027C0F7;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				AA000003CART000000000003 /* XCLocalSwiftPackageReference "CartModule" */,
+				AA000003CART000000000003 /* XCRemoteSwiftPackageReference "CartModule" */,
+				BB000003ONBR000000000003 /* XCRemoteSwiftPackageReference "OnboardingModule" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7C513A322F62EEC40027C0F7 /* Products */;
@@ -423,17 +427,38 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		AA000003CART000000000003 /* XCLocalSwiftPackageReference "CartModule" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../CartModule;
+/* Begin XCRemoteSwiftPackageReference section */
+		AA000003CART000000000003 /* XCRemoteSwiftPackageReference "CartModule" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/CassianoMouraLeao/CartModule.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section (OnboardingModule) */
+		BB000003ONBR000000000003 /* XCRemoteSwiftPackageReference "OnboardingModule" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/CassianoMouraLeao/OnboardingModule.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section (OnboardingModule) */
 
 /* Begin XCSwiftPackageProductDependency section */
 		AA000002CART000000000002 /* CartModule */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = AA000003CART000000000003 /* XCRemoteSwiftPackageReference "CartModule" */;
 			productName = CartModule;
+		};
+		BB000002ONBR000000000002 /* OnboardingModule */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BB000003ONBR000000000003 /* XCRemoteSwiftPackageReference "OnboardingModule" */;
+			productName = OnboardingModule;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

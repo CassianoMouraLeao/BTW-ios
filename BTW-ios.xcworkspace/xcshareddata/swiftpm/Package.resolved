@@ -1,0 +1,24 @@
+{
+  "originHash" : "b81b259048298eee2a4ef17277790b4879814839e080f59246508ee21e553e82",
+  "pins" : [
+    {
+      "identity" : "cartmodule",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/CassianoMouraLeao/CartModule.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0d259d9e673419e49293ce64785f79d8d979e92d"
+      }
+    },
+    {
+      "identity" : "onboardingmodule",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/CassianoMouraLeao/OnboardingModule.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "adb6fae788fc71b0d8f744e76ef5d186687d0c4b"
+      }
+    }
+  ],
+  "version" : 3
+}
